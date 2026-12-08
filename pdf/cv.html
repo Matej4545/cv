@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Matěj Groman – CV</title>
+<meta name="author" content="Matěj Groman" />
+<style>
+  @page { size: A4; margin: 0; }
+
+  :root {
+    --ink: #1b1f2a;
+    --muted: #5a6373;
+    --rule: #d3d8e2;
+    --accent: #2f4bd8;
+    --wash: #f1f3fb;
+    --display: "Bahnschrift", "DIN Alternate", "Segoe UI", sans-serif;
+    --body: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  body {
+    width: 210mm;
+    height: 297mm;
+    font-family: var(--body);
+    font-size: 8.8pt;
+    line-height: 1.36;
+    color: var(--ink);
+    background: #fff;
+    display: grid;
+    grid-template-columns: 1fr 55mm;
+    grid-template-rows: auto 1fr;
+    overflow: hidden;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  /* Header */
+  header {
+    grid-column: 1 / -1;
+    padding: 9mm 14mm 5mm 14mm;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 0.6mm solid var(--accent);
+  }
+  h1 {
+    font-family: var(--display);
+    font-weight: 600;
+    font-stretch: 87.5%;
+    font-size: 32pt;
+    line-height: 1;
+    letter-spacing: -0.01em;
+  }
+  .role {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: 13pt;
+    color: var(--accent);
+    margin-top: 2.5mm;
+  }
+  .contact {
+    text-align: right;
+    font-size: 8.6pt;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .contact a { color: var(--accent); font-weight: 600; }
+
+  /* Columns */
+  main { position: relative; padding: 5.5mm 7mm 8mm 14mm; }
+  aside { position: relative; padding: 5.5mm 12mm 8mm 6mm; background: var(--wash); }
+
+  h2 {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 12.5pt;
+    line-height: 1.2;
+    margin-bottom: 2.6mm;
+  }
+  section + section { margin-top: 4mm; }
+
+  .about p + p { margin-top: 2mm; }
+
+  /* Experience timeline: the dates sit on a rail, because this part really is a sequence */
+  .timeline { position: relative; }
+  .job {
+    display: grid;
+    grid-template-columns: 19mm 1fr;
+    column-gap: 5.6mm;
+    position: relative;
+    break-inside: avoid;
+    padding-bottom: 2.4mm;
+  }
+  .job:last-child { padding-bottom: 0; }
+  .job::before {            /* rail */
+    content: "";
+    position: absolute;
+    left: 21.7mm;
+    top: 1.6mm;
+    bottom: -1.6mm;
+    width: 0.35mm;
+    background: var(--rule);
+  }
+  .job:last-child::before { display: none; }
+  .job::after {             /* node */
+    content: "";
+    position: absolute;
+    left: 20.7mm;
+    top: 1.2mm;
+    width: 2.35mm;
+    height: 2.35mm;
+    border-radius: 50%;
+    background: #fff;
+    border: 0.5mm solid var(--accent);
+  }
+  .job.current::after { background: var(--accent); }
+
+  .when {
+    font-family: var(--display);
+    font-size: 8.4pt;
+    line-height: 1.35;
+    color: var(--muted);
+    text-align: right;
+    padding-top: 0.3mm;
+    font-variant-numeric: tabular-nums;
+  }
+  .job h3 {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 10.8pt;
+    line-height: 1.25;
+  }
+  .where { color: var(--muted); font-size: 8.6pt; margin-bottom: 1.4mm; }
+  .where b { color: var(--ink); font-weight: 600; }
+
+  ul { list-style: none; }
+  .job li {
+    position: relative;
+    padding-left: 3.4mm;
+    margin-top: 0.45mm;
+  }
+  .job li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.68em;
+    width: 1.6mm;
+    height: 0.3mm;
+    background: var(--accent);
+  }
+
+  /* Sidebar */
+  .edu + .edu { margin-top: 4.2mm; }
+  .edu h3 {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 10pt;
+    line-height: 1.25;
+  }
+  .edu p { font-size: 8.6pt; color: var(--muted); margin-top: 0.6mm; }
+  .edu .thesis { color: var(--ink); margin-top: 1.2mm; }
+  .edu .thesis a { color: var(--accent); border-bottom: 0.2mm solid currentColor; }
+
+  .skills li {
+    padding: 1.5mm 0;
+    border-top: 0.25mm solid var(--rule);
+    font-size: 8.9pt;
+    line-height: 1.35;
+  }
+  .skills li:last-child { border-bottom: 0.25mm solid var(--rule); }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Matěj Groman</h1>
+    <p class="role">Application Security Lead</p>
+  </div>
+  <p class="contact">
+    Brno, Czech Republic<br />
+    <a href="https://www.linkedin.com/in/matej-groman/">linkedin.com/in/matej-groman</a>
+  </p>
+</header>
+
+<main>
+  <section class="about">
+    <h2>About me</h2>
+    <p>I help teams build secure software without slowing them down. As an Application Security Lead, I focus on practical, people-first security, from secure SDLC and cloud infrastructure to AI security and compliance. I believe communication and education are key: security should be something people understand and believe in, not something forced on them.</p>
+    <p>I like good coffee, learning by doing, and trying new things, whether that’s crafting new things in a local shared workshop or with my 3D printer, coding personal projects or spending time in nature. I aim to bring that same curiosity and hands-on mindset into my work every day.</p>
+  </section>
+
+  <section>
+    <h2>Experience</h2>
+    <div class="timeline">
+
+      <div class="job current">
+        <p class="when">Aug 2026 –<br />Present</p>
+        <div>
+          <h3>Application Security Lead</h3>
+          <p class="where"><b>Kentico</b>, Brno, Czech Republic</p>
+          <ul>
+            <li>Own application security across all of Kentico, from our customer-facing software products and services to our internal applications and websites.</li>
+            <li>Define and enforce the standards and practices for secure design, development, and operation of every application we build and run.</li>
+            <li>Work closely with engineering teams, product teams, and company leadership to build security requirements into our products and processes without slowing us down.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="job">
+        <p class="when">Jan 2024 –<br />Aug 2026</p>
+        <div>
+          <h3>Security Specialist</h3>
+          <p class="where"><b>Kentico</b>, Brno, Czech Republic</p>
+          <ul>
+            <li>Responsible for complete product security across on-prem and SaaS offerings.</li>
+            <li>Collaborate with VPs of Engineering, EMs, and developers to embed security into the development lifecycle.</li>
+            <li>Define and implement SDL activities including threat modeling, secure coding baselines, SAST, and component analysis.</li>
+            <li>Lead Azure cloud infrastructure security efforts.</li>
+            <li>Define and improve processes for handling security bugs and incident response.</li>
+            <li>Contribute to ISMS documentation and SOC 2 readiness.</li>
+            <li>Stay current with AI security trends and explore secure implementation of AI tools.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="job">
+        <p class="when">May 2021 –<br />Jan 2024</p>
+        <div>
+          <h3>Security Engineer</h3>
+          <p class="where"><b>Kentico</b>, Brno, Czech Republic</p>
+          <ul>
+            <li>Maintained high product security standards on Xperience by Kentico.</li>
+            <li>Consulting security best practices with developers.</li>
+            <li>Performing security reviews for new features.</li>
+            <li>Improved product security and introduced modern security best practices.</li>
+            <li>Focused on penetration testing, cloud security, and secure development practices.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="job">
+        <p class="when">Aug 2020 –<br />Dec 2020</p>
+        <div>
+          <h3>IT Developer</h3>
+          <p class="where"><b>CSIRT-MU</b>, Brno, Czech Republic</p>
+          <ul>
+            <li>Assisted in containerizing industrial components for testing purposes using Docker, with a focus on deployment and logging.</li>
+            <li>Supported the implementation of centralized logging solutions as part of a large-scale security project.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="job">
+        <p class="when">Jan 2018 –<br />Jan 2020</p>
+        <div>
+          <h3>Office 365 Administrator</h3>
+          <p class="where"><b>ICS, Masaryk University</b>, Brno, Czech Republic</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<aside>
+  <section>
+    <h2>Education</h2>
+    <div class="edu">
+      <h3>Master’s degree, Software Systems and Services Management (Cybersecurity)</h3>
+      <p>Masaryk University, Brno<br />Sep 2020 – May 2022</p>
+      <p class="thesis">Thesis: <a href="https://is.muni.cz/th/c0tfi/?lang=en">Visualization of Vulnerabilities in Open Source Software Dependencies</a></p>
+    </div>
+    <div class="edu">
+      <h3>Bachelor’s degree, Information Technology Security</h3>
+      <p>Masaryk University, Brno<br />Sep 2017 – Jun 2020</p>
+      <p class="thesis">Thesis: <a href="https://is.muni.cz/th/mc1bj/">Cybersecurity game at KYPO4INDUSTRY testbed</a></p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Skills</h2>
+    <ul class="skills">
+      <li>Secure Development Lifecycle (SDL), incl. threat modeling, SCA and SAST</li>
+      <li>Application security best practices, OWASP Top 10</li>
+      <li>Penetration testing</li>
+      <li>AI security</li>
+      <li>Azure hardening, Infrastructure as Code (IaC) security</li>
+      <li>Orientation in security policies and procedures, including SOC 2 and ISMS</li>
+      <li>Security awareness and education</li>
+      <li>Cross-functional communication</li>
+      <li>Process design and implementation</li>
+      <li>Continuous learning, hands-on problem solving</li>
+    </ul>
+  </section>
+</aside>
+
+</body>
+</html>
